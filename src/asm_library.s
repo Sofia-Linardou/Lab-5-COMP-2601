@@ -21,9 +21,9 @@
     .global asm_buttonPressed
 
 asm_blinkOnce:
-    push {R4, LR}
-    ldr R4, =150000
-    b blink
+    push {R4, LR} // save R4 in the stack and save the return address in the load register (LR)
+    ldr R4, =150000 // read 150000 into R4
+    b blink // move to blink function
 
 blink:
     // Turn LED on

@@ -28,8 +28,13 @@ asm_blinkLoop:
 
 asm_blinkOnce:
     push {R4, LR} // save R4 in the stack and save the return address in the load register (LR)
-    ldr R4, =150000 // read 150000 into R4
-    b blink // move to blink function
+    ldr R4, =300000
+    bl asm_buttonPressed
+    cmp R0, #1 // (if PB4 is high, R0 will be #1 => Z = 0
+    beq fast
+
+fast:
+  ldr R4, =200000 // read 150000 into R4
 
 blink:
     // Turn LED on

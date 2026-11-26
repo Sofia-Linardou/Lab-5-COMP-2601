@@ -19,6 +19,12 @@
     .global asm_clearPortBit
     .global asm_blinkOnce
     .global asm_buttonPressed
+    .global asm_blinkOnce
+    .global asm_blinkLoop
+
+asm_blinkLoop:
+    bl asm_blinkOnce
+    b asm_blinkLoop
 
 asm_blinkOnce:
     push {R4, LR} // save R4 in the stack and save the return address in the load register (LR)
@@ -88,4 +94,3 @@ button_pressed:
     bx LR
 
 .end //end of file
-
